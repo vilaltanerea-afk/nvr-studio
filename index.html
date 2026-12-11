@@ -661,6 +661,49 @@
   @media (hover:none){
     .chooser a:hover img, .gp:hover img, .rail button:hover img, .ficha:hover .placa, .arriba:hover, .tela:hover{transform:none;}
   }
+  /* ---------- Markets y reseñas ---------- */
+  .mk, .res{padding:80px 0;}
+  .mk{background:#fff;}
+  .res{background:#faf8f6;}
+  .mk h2, .res h2{font-size:clamp(20px,2.2vw,28px); text-transform:uppercase; letter-spacing:.08em;}
+  .mk .desc, .res .desc{margin:10px 0 0; font-size:15px; max-width:56ch; color:var(--ink-2);}
+  .mk .desc a{color:var(--ink); text-underline-offset:3px;}
+  .mk-grid{display:grid; grid-template-columns:repeat(2,1fr); gap:2px; margin-top:34px;}
+  @media (min-width:900px){ .mk-grid{max-width:920px;} }
+  .mk-grid button{padding:0; border:0; background:var(--mist); cursor:zoom-in; overflow:hidden;}
+  .mk-grid img{width:100%; aspect-ratio:3/4; object-fit:cover; transition:transform .8s var(--ease);}
+  .mk-grid button:hover img{transform:scale(1.03);}
+  .res-top{display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:18px;}
+  .res-media{font-size:14px; color:var(--ink-2); margin-top:8px;}
+  .res-media b{color:var(--ink); font-weight:600;}
+  .estrellas{color:#b8860b; letter-spacing:.08em;}
+  .res-lista{display:grid; grid-template-columns:1fr; gap:14px; margin-top:30px;}
+  .res-lista:empty{display:none;}
+  @media (min-width:740px){ .res-lista{grid-template-columns:repeat(2,1fr);} }
+  @media (min-width:1100px){ .res-lista{grid-template-columns:repeat(3,1fr);} }
+  .res-card{background:#fff; border:1px solid var(--line); padding:22px 22px 20px;}
+  .res-card p{font-size:15px; line-height:1.55; margin:10px 0 14px; white-space:pre-line;}
+  .res-card .quien{font-size:13px; letter-spacing:.04em; text-transform:uppercase;}
+  .res-card .quien small{display:block; text-transform:none; letter-spacing:.01em; color:var(--ink-2); font-size:12.5px; margin-top:2px;}
+  .res-vacia{margin-top:26px; font-size:15px; color:var(--ink-2);}
+  .res-vacia[hidden], .res-media[hidden]{display:none;}
+  .res-form{position:relative; margin-top:30px; background:#fff; border:1px solid var(--line); padding:26px; max-width:620px; display:grid; gap:16px;}
+  .res-form[hidden]{display:none;}
+  .res-form label{display:grid; gap:6px; font-size:14px;}
+  .res-form input[type=text], .res-form select, .res-form textarea{width:100%; font:inherit; font-size:16px; padding:12px 14px; border:1px solid rgba(0,0,0,.18); background:#fff; border-radius:2px;}
+  .res-form textarea{min-height:120px; resize:vertical;}
+  .res-stars{display:flex; gap:4px;}
+  .res-stars button{border:0; background:none; font-size:30px; line-height:1; padding:2px; cursor:pointer; color:#d4cfc9; transition:transform .12s ease;}
+  .res-stars button.on{color:#b8860b;}
+  .res-stars button:active{transform:scale(.92);}
+  .res-form .hp{position:absolute; left:-9999px; width:1px; height:1px; overflow:hidden;}
+  .res-form .nota{font-size:13px; color:var(--ink-2);}
+  .res-form .err{font-size:14px; color:var(--danger);}
+  .res-form .err:empty{display:none;}
+  .res-ok{margin-top:30px; max-width:620px; background:#fff; border:1px solid var(--line); padding:26px; font-size:15px;}
+  .res-ok[hidden]{display:none;}
+  .btn-sec{display:inline-flex; align-items:center; border:1px solid var(--ink); background:transparent; border-radius:999px; padding:12px 24px; font-size:14px; letter-spacing:.06em; cursor:pointer;}
+  .btn-sec:hover{background:var(--ink); color:#fff;}
 </style>
 </head>
 <body>
@@ -711,6 +754,44 @@
     </div>
   </section>
 
+  <section class="mk" id="markets">
+    <div class="wrap">
+      <h2>En los markets</h2>
+      <p class="desc">Monto el puesto junto a Ndeocaki en markets y mercadillos: costura, impresión 3D y muchísimo amor. Ven a ver y tocar las piezas en persona. Aviso de los próximos en Instagram, <a href="https://www.instagram.com/nvilalta.studio/" target="_blank" rel="noopener">@nvilalta.studio</a>.</p>
+      <div class="mk-grid" id="mkGrid"></div>
+    </div>
+  </section>
+
+  <section class="res" id="resenas">
+    <div class="wrap">
+      <div class="res-top">
+        <div>
+          <h2>Reseñas</h2>
+          <p class="desc">Lo que dicen quienes ya tienen una pieza de NVR Studio.</p>
+          <p class="res-media" id="resMedia" hidden></p>
+        </div>
+        <button class="btn-sec" type="button" id="resAbrir">Escribir una reseña</button>
+      </div>
+      <div class="res-lista" id="resLista"></div>
+      <p class="res-vacia" id="resVacia" hidden>Todavía no hay reseñas publicadas. ¿Tienes una pieza de NVR Studio? ¡Sé la primera persona en contarlo!</p>
+
+      <form class="res-form" id="resForm" hidden novalidate>
+        <div>
+          <div style="font-size:14px; margin-bottom:6px;">Tu valoración</div>
+          <div class="res-stars" id="resStars" role="radiogroup" aria-label="Valoración de 1 a 5 estrellas"></div>
+        </div>
+        <label>Tu nombre <input type="text" id="resNombre" maxlength="40" autocomplete="given-name" placeholder="Ej. Laura"></label>
+        <label>¿Qué pieza tienes? <select id="resProducto"></select></label>
+        <label>Tu reseña <textarea id="resTexto" maxlength="600" placeholder="Cuéntame qué te ha parecido…"></textarea></label>
+        <label class="hp" aria-hidden="true">No rellenar <input type="text" id="resWeb" tabindex="-1" autocomplete="off"></label>
+        <p class="nota">Se publicará con tu nombre en la web cuando la revise. No hace falta que pongas el apellido.</p>
+        <p class="err" id="resErr"></p>
+        <div><button class="pill" type="submit" id="resEnviar">Enviar reseña</button></div>
+      </form>
+      <div class="res-ok" id="resOk" hidden><b>¡Muchas gracias por tu reseña! 💛</b><br>La revisaré y aparecerá aquí muy pronto.</div>
+    </div>
+  </section>
+
   <section class="how" id="como">
     <div class="wrap">
       <h2>Así de fácil.</h2>
@@ -728,7 +809,7 @@
   <div class="wrap foot">
     <img class="logo" src="imagenes/logo.png" alt="NVR Studio">
     <span>Diseño e impresión 3D personalizada. Envíos por toda España.</span>
-    <span class="foot-links"><a href="https://www.instagram.com/nvilalta.studio/" target="_blank" rel="noopener">@nvilalta.studio en Instagram</a> · <a href="privacidad.html">Privacidad</a></span>
+    <span class="foot-links"><a href="https://www.instagram.com/nvilalta.studio/" target="_blank" rel="noopener">@nvilalta.studio en Instagram</a> · <a href="#resenas">Reseñas</a> · <a href="privacidad.html">Privacidad</a></span>
   </div>
 </footer>
 
@@ -1503,6 +1584,70 @@ async function crearPedido(c, piezas){
     return n;
   } finally { clearTimeout(t); }
 }
+/* ===== Markets ===== */
+const MARKETS=[
+  {src:"imagenes/market-0.webp", titulo:"El puesto en un market navideño"},
+  {src:"imagenes/market-1.webp", titulo:"El puesto de Ndeocaki × NVR Studio"},
+];
+(function(){
+  const g=$("#mkGrid"); if(!g) return;
+  g.innerHTML=MARKETS.map((m,i)=>`<button type="button" data-mk="${i}" aria-label="Ver foto: ${esc(m.titulo)}"><img src="${m.src}" alt="${esc(m.titulo)}" loading="lazy"></button>`).join("");
+  g.addEventListener("click", e=>{ const b=e.target.closest("[data-mk]"); if(b) abrirVisor(MARKETS, +b.dataset.mk); });
+})();
+
+/* ===== Reseñas ===== */
+function rpcPublico(fn, cuerpo){
+  const h={"Content-Type":"application/json", "apikey":SUPABASE_KEY};
+  if(SUPABASE_KEY.startsWith("eyJ")) h.Authorization="Bearer "+SUPABASE_KEY;
+  return fetch(SUPABASE_URL+"/rest/v1/rpc/"+fn, {method:"POST", headers:h, body:JSON.stringify(cuerpo||{})});
+}
+const estrellasTxt = n => "★".repeat(n)+"☆".repeat(5-n);
+async function cargarResenas(){
+  try{
+    const r=await rpcPublico("resenas_publicadas_nvr");
+    if(!r.ok) throw new Error("HTTP "+r.status);
+    const lista=await r.json();
+    $("#resLista").innerHTML=lista.map(x=>{
+      const f=x.creado?new Date(x.creado).toLocaleDateString("es-ES",{month:"long", year:"numeric"}):"";
+      return `<article class="res-card"><div class="estrellas" aria-label="${x.estrellas} de 5 estrellas">${estrellasTxt(x.estrellas)}</div><p>${esc(x.texto)}</p><div class="quien">${esc(x.nombre)}<small>${[x.producto, f].filter(Boolean).map(esc).join(" · ")}</small></div></article>`;
+    }).join("");
+    $("#resVacia").hidden = lista.length>0;
+    if(lista.length){
+      const media=lista.reduce((s,x)=>s+x.estrellas,0)/lista.length;
+      $("#resMedia").innerHTML=`<span class="estrellas">${estrellasTxt(Math.round(media))}</span> <b>${media.toFixed(1).replace(".",",")}</b> de 5 · ${lista.length} ${lista.length===1?"reseña":"reseñas"}`;
+      $("#resMedia").hidden=false;
+    }
+  }catch(e){ $("#resVacia").hidden=false; }
+}
+let resEstrellas=0;
+function pintarEstrellas(){
+  $("#resStars").innerHTML=[1,2,3,4,5].map(n=>`<button type="button" role="radio" aria-checked="${n===resEstrellas}" aria-label="${n} ${n===1?"estrella":"estrellas"}" data-st="${n}" class="${n<=resEstrellas?"on":""}">★</button>`).join("");
+}
+(function(){
+  if(!$("#resForm")) return;
+  $("#resProducto").innerHTML=`<option value="">Elige una pieza (opcional)</option>`+PRODUCTOS.map(p=>`<option>${esc(p.nombre)}</option>`).join("")+`<option>Otra pieza / comprada en un market</option>`;
+  pintarEstrellas();
+  $("#resStars").addEventListener("click", e=>{ const b=e.target.closest("[data-st]"); if(!b) return; resEstrellas=+b.dataset.st; pintarEstrellas(); });
+  $("#resAbrir").addEventListener("click", ()=>{ $("#resForm").hidden=false; $("#resOk").hidden=true; $("#resAbrir").hidden=true; $("#resNombre").focus(); });
+  $("#resForm").addEventListener("submit", async e=>{
+    e.preventDefault();
+    const err=$("#resErr"); err.textContent="";
+    if($("#resWeb").value) return;
+    const nombre=$("#resNombre").value.trim(), texto=$("#resTexto").value.trim(), producto=$("#resProducto").value;
+    if(!resEstrellas){ err.textContent="Elige de 1 a 5 estrellas."; return; }
+    if(!nombre){ err.textContent="Escribe tu nombre."; return; }
+    if(texto.length<5){ err.textContent="Escribe un poco más en tu reseña."; return; }
+    const btn=$("#resEnviar"); btn.disabled=true; btn.textContent="Enviando…";
+    try{
+      const r=await rpcPublico("dejar_resena_nvr",{p_nombre:nombre, p_producto:producto||null, p_estrellas:resEstrellas, p_texto:texto});
+      if(!r.ok) throw new Error("HTTP "+r.status);
+      $("#resForm").reset(); resEstrellas=0; pintarEstrellas();
+      $("#resForm").hidden=true; $("#resOk").hidden=false; $("#resAbrir").hidden=false;
+    }catch(e2){ err.textContent="No se ha podido enviar. Inténtalo de nuevo en un momento."; }
+    finally{ btn.disabled=false; btn.textContent="Enviar reseña"; }
+  });
+  cargarResenas();
+})();
 /* ===== Aviso ntfy ===== */
 const NTFY_TEMA = "nvr-studio-pedidos-18c8ef5885";
 function avisarNtfy(ref, c, piezas){
