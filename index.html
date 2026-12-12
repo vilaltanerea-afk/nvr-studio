@@ -698,12 +698,28 @@
   .res-stars button:active{transform:scale(.92);}
   .res-form .hp{position:absolute; left:-9999px; width:1px; height:1px; overflow:hidden;}
   .res-form .nota{font-size:13px; color:var(--ink-2);}
-  .res-form .err{font-size:14px; color:var(--danger);}
+  .res-form .err{display:block; font-size:14px; color:var(--danger);}
   .res-form .err:empty{display:none;}
   .res-ok{margin-top:30px; max-width:620px; background:#fff; border:1px solid var(--line); padding:26px; font-size:15px;}
   .res-ok[hidden]{display:none;}
   .btn-sec{display:inline-flex; align-items:center; border:1px solid var(--ink); background:transparent; border-radius:999px; padding:12px 24px; font-size:14px; letter-spacing:.06em; cursor:pointer;}
   .btn-sec:hover{background:var(--ink); color:#fff;}
+  /* Acceso rápido a reseñas (barra de arriba) */
+  .res-link{position:absolute; left:clamp(16px,3vw,48px); display:inline-flex; align-items:center; gap:6px; font-size:12.5px; text-transform:uppercase; letter-spacing:.12em; color:var(--ink); text-decoration:none; padding:8px 4px;}
+  .res-link .estrellas{letter-spacing:0; font-size:15px;}
+  .res-link:hover span:last-child{text-decoration:underline; text-underline-offset:4px;}
+  /* Foto en las reseñas */
+  .res-subir{display:flex; align-items:center; justify-content:center; gap:8px; min-height:96px; border:1.5px dashed #c7c7cc; background:var(--mist); cursor:pointer; font-size:14px; color:var(--ink-2); text-align:center; padding:14px;}
+  .res-subir:hover{border-color:var(--ink-2);}
+  .res-subir[hidden], .res-prev[hidden]{display:none;}
+  .res-prev{display:flex; align-items:center; gap:14px;}
+  .res-prev img{width:110px; height:110px; object-fit:cover; background:var(--mist);}
+  .res-quitar{border:0; background:none; padding:4px 0; font:inherit; font-size:14px; color:var(--ink); text-decoration:underline; text-underline-offset:3px; cursor:pointer;}
+  .res-opc{color:var(--ink-2);}
+  .res-lista{align-items:start;}
+  .res-card .res-img{display:block; width:100%; padding:0; border:0; background:var(--mist); margin:16px 0 0; cursor:zoom-in; overflow:hidden;}
+  .res-card .res-img img{display:block; width:100%; aspect-ratio:4/3; object-fit:cover; transition:transform .8s var(--ease);}
+  .res-card .res-img:hover img{transform:scale(1.03);}
 </style>
 </head>
 <body>
@@ -713,6 +729,7 @@
     <span>🎄 <b>15%<span class="pb-largo"> de descuento</span> en cuencos</b> con el código <b class="cod">PROMONAVIDAD</b><span class="pb-fin"> · pedidos hasta el 12 de diciembre</span></span>
   </button>
   <div class="wrap bar">
+    <a class="res-link" href="#resenas"><span class="estrellas" aria-hidden="true">★</span><span>Reseñas</span></a>
     <a href="#inicio" aria-label="NVR Studio, inicio"><img class="logo" src="imagenes/logo.png" alt="NVR Studio"></a>
     <button class="bag" id="cartBtn" type="button" aria-label="Ver mi pedido">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8L5 8Z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg>
@@ -783,8 +800,13 @@
         <label>Tu nombre <input type="text" id="resNombre" maxlength="40" autocomplete="given-name" placeholder="Ej. Laura"></label>
         <label>¿Qué pieza tienes? <select id="resProducto"></select></label>
         <label>Tu reseña <textarea id="resTexto" maxlength="600" placeholder="Cuéntame qué te ha parecido…"></textarea></label>
+        <div>
+          <div style="font-size:14px; margin-bottom:6px;">Foto de tu pieza <span class="res-opc">(opcional)</span></div>
+          <label class="res-subir" id="resSubir"><input type="file" id="resFoto" accept="image/*" hidden><span id="resSubirTxt">📷 Añadir una foto de la pieza que pediste</span></label>
+          <div class="res-prev" id="resPrev" hidden><img id="resPrevImg" alt="Vista previa de tu foto"><button type="button" class="res-quitar" id="resQuitar">Quitar foto</button></div>
+        </div>
         <label class="hp" aria-hidden="true">No rellenar <input type="text" id="resWeb" tabindex="-1" autocomplete="off"></label>
-        <p class="nota">Se publicará con tu nombre en la web cuando la revise. No hace falta que pongas el apellido.</p>
+        <p class="nota">Se publicará con tu nombre (y la foto, si añades una) en la web cuando la revise. No hace falta que pongas el apellido.</p>
         <p class="err" id="resErr"></p>
         <div><button class="pill" type="submit" id="resEnviar">Enviar reseña</button></div>
       </form>
@@ -1607,9 +1629,16 @@ async function cargarResenas(){
     const r=await rpcPublico("resenas_publicadas_nvr");
     if(!r.ok) throw new Error("HTTP "+r.status);
     const lista=await r.json();
+    resFotos=[];
     $("#resLista").innerHTML=lista.map(x=>{
       const f=x.creado?new Date(x.creado).toLocaleDateString("es-ES",{month:"long", year:"numeric"}):"";
-      return `<article class="res-card"><div class="estrellas" aria-label="${x.estrellas} de 5 estrellas">${estrellasTxt(x.estrellas)}</div><p>${esc(x.texto)}</p><div class="quien">${esc(x.nombre)}<small>${[x.producto, f].filter(Boolean).map(esc).join(" · ")}</small></div></article>`;
+      let img="";
+      if(typeof x.foto==="string" && x.foto.startsWith("data:image/")){
+        const titulo=`Foto de ${x.nombre}`+(x.producto?` · ${x.producto}`:"");
+        resFotos.push({src:x.foto, titulo});
+        img=`<button type="button" class="res-img" data-rf="${resFotos.length-1}" aria-label="Ver en grande: ${esc(titulo)}"><img src="${esc(x.foto)}" alt="${esc(titulo)}" loading="lazy"></button>`;
+      }
+      return `<article class="res-card"><div class="estrellas" aria-label="${x.estrellas} de 5 estrellas">${estrellasTxt(x.estrellas)}</div><p>${esc(x.texto)}</p><div class="quien">${esc(x.nombre)}<small>${[x.producto, f].filter(Boolean).map(esc).join(" · ")}</small></div>${img}</article>`;
     }).join("");
     $("#resVacia").hidden = lista.length>0;
     if(lista.length){
@@ -1619,7 +1648,22 @@ async function cargarResenas(){
     }
   }catch(e){ $("#resVacia").hidden=false; }
 }
-let resEstrellas=0;
+let resEstrellas=0, resFotos=[], resFotoData=null;
+function reducirFotoRes(file){
+  return new Promise((ok,ko)=>{
+    const url=URL.createObjectURL(file); const img=new Image();
+    img.onload=()=>{ const max=1000, k=Math.min(1, max/Math.max(img.width,img.height));
+      const c=document.createElement("canvas"); c.width=Math.round(img.width*k); c.height=Math.round(img.height*k);
+      c.getContext("2d").drawImage(img,0,0,c.width,c.height); URL.revokeObjectURL(url);
+      ok(c.toDataURL("image/jpeg",0.78)); };
+    img.onerror=()=>{ URL.revokeObjectURL(url); ko(new Error("imagen")); };
+    img.src=url;
+  });
+}
+function pintarFotoRes(){
+  $("#resSubir").hidden=!!resFotoData; $("#resPrev").hidden=!resFotoData;
+  if(resFotoData) $("#resPrevImg").src=resFotoData; else $("#resPrevImg").removeAttribute("src");
+}
 function pintarEstrellas(){
   $("#resStars").innerHTML=[1,2,3,4,5].map(n=>`<button type="button" role="radio" aria-checked="${n===resEstrellas}" aria-label="${n} ${n===1?"estrella":"estrellas"}" data-st="${n}" class="${n<=resEstrellas?"on":""}">★</button>`).join("");
 }
@@ -1627,6 +1671,17 @@ function pintarEstrellas(){
   if(!$("#resForm")) return;
   $("#resProducto").innerHTML=`<option value="">Elige una pieza (opcional)</option>`+PRODUCTOS.map(p=>`<option>${esc(p.nombre)}</option>`).join("")+`<option>Otra pieza / comprada en un market</option>`;
   pintarEstrellas();
+  $("#resLista").addEventListener("click", e=>{ const b=e.target.closest("[data-rf]"); if(b) abrirVisor(resFotos, +b.dataset.rf); });
+  $("#resFoto").addEventListener("change", async e=>{
+    const file=e.target.files&&e.target.files[0]; e.target.value=""; if(!file) return;
+    $("#resErr").textContent="";
+    $("#resSubirTxt").textContent="Preparando la foto…";
+    try{ resFotoData=await reducirFotoRes(file); }
+    catch(e2){ resFotoData=null; $("#resErr").textContent="No he podido leer esa foto. Prueba con otra (JPG o PNG)."; }
+    $("#resSubirTxt").textContent="📷 Añadir una foto de la pieza que pediste";
+    pintarFotoRes();
+  });
+  $("#resQuitar").addEventListener("click", ()=>{ resFotoData=null; pintarFotoRes(); });
   $("#resStars").addEventListener("click", e=>{ const b=e.target.closest("[data-st]"); if(!b) return; resEstrellas=+b.dataset.st; pintarEstrellas(); });
   $("#resAbrir").addEventListener("click", ()=>{ $("#resForm").hidden=false; $("#resOk").hidden=true; $("#resAbrir").hidden=true; $("#resNombre").focus(); });
   $("#resForm").addEventListener("submit", async e=>{
@@ -1639,9 +1694,9 @@ function pintarEstrellas(){
     if(texto.length<5){ err.textContent="Escribe un poco más en tu reseña."; return; }
     const btn=$("#resEnviar"); btn.disabled=true; btn.textContent="Enviando…";
     try{
-      const r=await rpcPublico("dejar_resena_nvr",{p_nombre:nombre, p_producto:producto||null, p_estrellas:resEstrellas, p_texto:texto});
+      const r=await rpcPublico("dejar_resena_nvr",{p_nombre:nombre, p_producto:producto||null, p_estrellas:resEstrellas, p_texto:texto, p_foto:resFotoData});
       if(!r.ok) throw new Error("HTTP "+r.status);
-      $("#resForm").reset(); resEstrellas=0; pintarEstrellas();
+      $("#resForm").reset(); resEstrellas=0; pintarEstrellas(); resFotoData=null; pintarFotoRes();
       $("#resForm").hidden=true; $("#resOk").hidden=false; $("#resAbrir").hidden=false;
     }catch(e2){ err.textContent="No se ha podido enviar. Inténtalo de nuevo en un momento."; }
     finally{ btn.disabled=false; btn.textContent="Enviar reseña"; }
