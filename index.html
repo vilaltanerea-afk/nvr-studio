@@ -1047,7 +1047,9 @@ const PROMOS = {
   CANICHADA:     {pct:15, productos:["cuencos"], hasta:new Date(2026,11,30,23,59,59)},
   TECKELSLLEIDA: {pct:15, productos:["cuencos"], hasta:new Date(2026,11,30,23,59,59)},
   PROMONAVIDAD:  {pct:15, productos:["cuencos"], hasta:new Date(2026,11,12,23,59,59)},
+  MASCOTASPA:    {pct:10, productos:["cuencos"], hasta:new Date(2027,11,31,23,59,59)}, // cartel tiendas de mascotas (QR)
 };
+function promoAplica(p, id){ return p.productos==="todos" || p.productos.includes(id); }
 let codigoPromo = store.get("nvr_promo", "");
 function comprobarCodigo(txt){
   const cod=String(txt||"").trim().toUpperCase().replace(/\s+/g,"");
@@ -1062,10 +1064,19 @@ function sugerirNavidad(){
 }
 function descuentoDe(items, cod){
   const r=comprobarCodigo(cod); if(!r.ok) return 0;
-  const d=items.filter(it=>r.promo.productos.includes(it.producto_id)).reduce((s,it)=>s+(+it.precio||0)*r.promo.pct/100,0);
+  const d=items.filter(it=>promoAplica(r.promo, it.producto_id)).reduce((s,it)=>s+(+it.precio||0)*r.promo.pct/100,0);
   return Math.round(d*100)/100;
 }
 if(codigoPromo && !comprobarCodigo(codigoPromo).ok){ codigoPromo=""; store.set("nvr_promo",""); }
+/* Código que llega por enlace o QR: nvilaltastudio.com/?codigo=MASCOTASPA */
+(()=>{ try{
+  const u=new URL(location.href), q=u.searchParams.get("codigo"); if(!q) return;
+  const r=comprobarCodigo(q);
+  if(r.ok){ codigoPromo=r.codigo; store.set("nvr_promo",codigoPromo);
+    setTimeout(()=>toast(`🐾 Código ${r.codigo} aplicado: ${r.promo.pct}% de descuento en ${r.promo.productos==="todos"?"tu pedido":"tus cuencos"}`),600); }
+  else if(r.error) setTimeout(()=>toast(r.error),600);
+  u.searchParams.delete("codigo"); history.replaceState(null,"",u.pathname+u.search+u.hash);
+}catch(e){} })();
 (()=>{ const b=document.getElementById("promoBanner"); if(!b) return;
   if(new Date()<=PROMOS.PROMONAVIDAD.hasta){ b.hidden=false;
     b.addEventListener("click", ()=>{ if(codigoPromo && codigoPromo!=="PROMONAVIDAD"){ toast(`Ya tienes el código ${codigoPromo}: los descuentos no son acumulables`); return; } codigoPromo="PROMONAVIDAD"; store.set("nvr_promo",codigoPromo); toast("Código PROMONAVIDAD aplicado a tus cuencos"); if($("#totales")) pintarCesta(); });
@@ -1557,7 +1568,7 @@ function pintarCesta(){
     const aplicar=()=>{ const r=comprobarCodigo($("#fPromo").value);
       if(!r.ok){ $("#promoMsg").textContent = r.error || "Escribe un código."; $("#promoMsg").classList.add("mal"); return; }
       codigoPromo=r.codigo; store.set("nvr_promo",codigoPromo); pintarCesta();
-      toast(descuentoDe(cesta,codigoPromo) ? `Código ${codigoPromo} aplicado` : "Código guardado: se aplica a los cuencos"); };
+      toast(descuentoDe(cesta,codigoPromo) ? `Código ${codigoPromo} aplicado` : "Código guardado: se aplicará a los productos de la promoción"); };
     ap.addEventListener("click", aplicar);
     $("#fPromo").addEventListener("keydown", e=>{ if(e.key==="Enter"){ e.preventDefault(); aplicar(); } });
   }
@@ -1575,7 +1586,7 @@ function pintarTotales(entrega){
   $("#tDesc").hidden = !desc;
   if(desc){ $("#tDesc span:first-child").textContent=`Descuento ${codigoPromo} (−${PROMOS[codigoPromo].pct}%)`; $("#tDesc span:last-child").textContent="−"+euros(desc); }
   const msg=$("#promoMsg");
-  if(msg && codigoPromo && !desc) msg.textContent="Este código solo se aplica a los cuencos. Añade un cuenco para usarlo.";
+  if(msg && codigoPromo && !desc) msg.textContent = PROMOS[codigoPromo].productos==="todos" ? "" : "Este código solo se aplica a los cuencos. Añade un cuenco para usarlo.";
   $("#tEnvio").hidden = entrega!=="Envío";
   $("#tEnvio span:last-child").innerHTML = env ? euros(env) : '<b class="gratis">Gratis</b>';
   $("#tTotal").textContent = euros(sub+env);
