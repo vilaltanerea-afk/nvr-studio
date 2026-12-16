@@ -1049,6 +1049,7 @@ const PROMOS = {
   PROMONAVIDAD:  {pct:15, productos:["cuencos"], hasta:new Date(2026,11,12,23,59,59)},
   MASCOTASPA:    {pct:10, productos:["cuencos"], hasta:new Date(2027,11,31,23,59,59)}, // cartel tiendas de mascotas (QR)
   CANROSES:      {pct:10, productos:["cuencos"], hasta:new Date(2027,11,31,23,59,59)}, // cartel centro veterinario (QR)
+  ENREDOGS:      {pct:10, productos:["cuencos"], hasta:new Date(2027,11,31,23,59,59)}, // cartel Enredogs (QR)
 };
 function promoAplica(p, id){ return p.productos==="todos" || p.productos.includes(id); }
 let codigoPromo = store.get("nvr_promo", "");
