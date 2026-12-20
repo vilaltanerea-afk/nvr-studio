@@ -708,6 +708,10 @@
   .res-link{position:absolute; left:clamp(16px,3vw,48px); display:inline-flex; align-items:center; gap:6px; font-size:12.5px; text-transform:uppercase; letter-spacing:.12em; color:var(--ink); text-decoration:none; padding:8px 4px;}
   .res-link .estrellas{letter-spacing:0; font-size:15px;}
   .res-link:hover span:last-child{text-decoration:underline; text-underline-offset:4px;}
+  .bar-izq{position:absolute; left:clamp(16px,3vw,48px); display:flex; align-items:center; gap:18px;}
+  .bar-izq .res-link{position:static;}
+  .area-link svg{width:18px; height:18px; flex:none;}
+  @media(max-width:700px){ .area-link span{display:none;} .bar-izq{gap:10px;} }
   /* Foto en las reseñas */
   .res-subir{display:flex; align-items:center; justify-content:center; gap:8px; min-height:96px; border:1.5px dashed #c7c7cc; background:var(--mist); cursor:pointer; font-size:14px; color:var(--ink-2); text-align:center; padding:14px;}
   .res-subir:hover{border-color:var(--ink-2);}
@@ -729,7 +733,10 @@
     <span>🎄 <b>15%<span class="pb-largo"> de descuento</span> en cuencos</b> con el código <b class="cod">PROMONAVIDAD</b><span class="pb-fin"> · pedidos hasta el 12 de diciembre</span></span>
   </button>
   <div class="wrap bar">
-    <a class="res-link" href="#resenas"><span class="estrellas" aria-hidden="true">★</span><span>Reseñas</span></a>
+    <div class="bar-izq">
+      <a class="res-link" href="#resenas"><span class="estrellas" aria-hidden="true">★</span><span>Reseñas</span></a>
+      <a class="res-link area-link" href="comisiones.html" aria-label="Área profesional"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20c1.2-3.8 4-5.6 7.5-5.6s6.3 1.8 7.5 5.6"/></svg><span>Área profesional</span></a>
+    </div>
     <a href="#inicio" aria-label="NVR Studio, inicio"><img class="logo" src="imagenes/logo.png" alt="NVR Studio"></a>
     <button class="bag" id="cartBtn" type="button" aria-label="Ver mi pedido">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8L5 8Z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></svg>
@@ -831,7 +838,7 @@
   <div class="wrap foot">
     <img class="logo" src="imagenes/logo.png" alt="NVR Studio">
     <span>Diseño e impresión 3D personalizada. Envíos por toda España.</span>
-    <span class="foot-links"><a href="https://www.instagram.com/nvilalta.studio/" target="_blank" rel="noopener">@nvilalta.studio en Instagram</a> · <a href="#resenas">Reseñas</a> · <a href="privacidad.html">Privacidad</a></span>
+    <span class="foot-links"><a href="https://www.instagram.com/nvilalta.studio/" target="_blank" rel="noopener">@nvilalta.studio en Instagram</a> · <a href="#resenas">Reseñas</a> · <a href="comisiones.html">Área profesional</a> · <a href="privacidad.html">Privacidad</a></span>
   </div>
 </footer>
 
