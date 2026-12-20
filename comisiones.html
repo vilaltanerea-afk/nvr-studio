@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>Área profesional · NVR Studio</title>
+<title>Área personal · NVR Studio</title>
 <link rel="icon" href="imagenes/favicon.png">
 <style>
 :root{--bg:#fff;--mist:#f6f3f4;--cream:#faf8f6;--blush:#f6e9ec;--ink:#1d1d1f;--ink-2:#6e6e73;--line:rgba(0,0,0,.09);--hilo:#6c0720;--ok:#1a7f37;--warn:#9a5b00;--danger:#b3261e;--ease:cubic-bezier(.2,.7,.2,1);
@@ -128,7 +128,7 @@ footer{background:var(--mist);padding:26px 0;font-size:13px;color:var(--ink-2)}
   <li><button class="up" data-tab="centros" aria-current="false">Centros</button></li></ul></nav>
 </header>
 <main id="app"></main>
-<footer><div class="wrap">NVR Studio · Panel privado de comisiones de centros colaboradores</div></footer>
+<footer><div class="wrap">NVR Studio · Área personal</div></footer>
 <div class="sheet-bg" id="sbg"><div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sTit"></div></div>
 <div class="toast" id="toast" role="status"></div>
 
@@ -197,8 +197,7 @@ const estado=l=>l.ab?`<span class="badge ok">Abonada ${fmtD(l.ab)}</span>`:l.imp
 /* ---------- Vistas ---------- */
 function login(msg){
  $("#nav").hidden=true;$("#der").innerHTML="";
- app.innerHTML=`<section class="b cr"><div class="wrap"><form class="acceso" id="lf" novalidate><p class="tag">NVR Studio</p><h1 class="h">Área profesional</h1>
-  <p class="muted">Acceso privado. Entra con tu correo y tu contraseña.</p>
+ app.innerHTML=`<section class="b cr"><div class="wrap"><form class="acceso" id="lf" novalidate><h1 class="h">Área personal</h1>
   <label class="f">Correo<input id="le" type="email" autocomplete="username" required></label>
   <label class="f">Contraseña<input id="lp" type="password" autocomplete="current-password" required></label>
   <div class="err" id="lerr" role="alert">${esc(msg||"")}</div><button class="pill block" id="lb">Entrar</button></form></div></section>`;
@@ -217,7 +216,7 @@ function vistaMes(){
  const uds=ls.reduce((a,l)=>a+l.uds,0),imp=ls.reduce((a,l)=>a+l.imp,0),porAb=ls.filter(l=>!l.ab).reduce((a,l)=>a+l.imp,0);
  const sinCobrar=datos.ventas.filter(v=>!v.pagado);
  const lista=datos.ventas.filter(v=>kVenta(v)===k).sort((a,b)=>new Date(b.fecha)-new Date(a.fecha));
- app.innerHTML=`<section class="b cr"><div class="wrap"><p class="tag">Solo para ti</p><h1 class="h">Comisiones de centros</h1>
+ app.innerHTML=`<section class="b cr"><div class="wrap"><h1 class="h">Comisiones de centros</h1>
  <p class="desc">Cuencos vendidos con el código de cada centro. Un pedido cuenta cuando está cobrado, en el mes del pago. Lo que marcas como pagado en la app se sube aquí solo.</p>
  <div class="mesnav"><button data-m="-1" aria-label="Mes anterior">‹</button><span class="up">${labK(k)}</span><button data-m="1" aria-label="Mes siguiente" ${k>=hoy?"disabled":""}>›</button></div>
  <div class="kpis"><div class="kpi"><div class="l">Cuencos con código</div><b>${uds}</b></div><div class="kpi"><div class="l">Comisión del mes</div><b>${eur(imp)}</b></div>
