@@ -1270,7 +1270,7 @@ function preparar3D(p){
 }
 function act3D(){
   if(!c3d || !eleccion || eleccion.prod.id!=="cuencos") return;
-  c3d.actualizar({ color:eleccion.color, nombre:$("#texto").value, tam:eleccion.opciones[0], placeholder:(eleccion.prod.texto||{}).ph });
+  c3d.actualizar({ color:eleccion.color, hex:eleccion.color&&col(eleccion.color)?col(eleccion.color).hex:null, nombre:$("#texto").value, tam:eleccion.opciones[0], placeholder:(eleccion.prod.texto||{}).ph });
 }
 function pintarOpciones(){
   const os = eleccion.prod.opciones||[];

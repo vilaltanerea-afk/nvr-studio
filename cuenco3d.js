@@ -13,6 +13,7 @@ const C3D = {
   "turquesa":{hex:"#14C79E"}, "azul-pastel":{hex:"#9ADBF4"}, "morado-pastel":{hex:"#B99AF5"}, "rosa-pastel":{hex:"#F6C8DE"},
   "rojo":{hex:"#ED3C2B"}, "cobre":{hex:"#B4502F", brillo:"metal"}, "marron-chocolate":{hex:"#A45A2C"},
   "rojo-negro":{hex:"#2E2D35", hex2:"#B84B68", camaleon:true}, "negro":{hex:"#3A3E40"},
+  "naranja":{hex:"#F68E2E"}, "verde-oscuro":{hex:"#1F9E5A"}, "azul-oscuro":{hex:"#2A4C80"}, "fucsia":{hex:"#FF3DB8"},
 };
 const POR_DEFECTO = "turquesa";
 const ESCALAS = { "Pequeño":0.80, "Mediano":0.90, "Grande":1.00 };
@@ -76,8 +77,10 @@ export async function montar(contenedor){
 
 /* ===== API para la web ===== */
 export function activar(){ if(!renderer) return; if(!vivo){ vivo = true; ultimo = performance.now(); requestAnimationFrame(bucle); } }
-export function actualizar({ color, nombre, tam, placeholder }){
+export function actualizar({ color, hex, nombre, tam, placeholder }){
   if(!renderer) return;
+  /* Un color nuevo de la web que aún no esté aquí se pinta con su tono de la web */
+  if(color && !C3D[color] && hex) C3D[color] = { hex };
   const id = C3D[color] ? color : POR_DEFECTO;
   if(id !== colorActual) aplicarColor(id);
   if(aviso) aviso.hidden = !!C3D[color];
