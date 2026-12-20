@@ -1070,6 +1070,25 @@ function descuentoDe(items, cod){
   const d=items.filter(it=>promoAplica(r.promo, it.producto_id)).reduce((s,it)=>s+(+it.precio||0)*r.promo.pct/100,0);
   return Math.round(d*100)/100;
 }
+/* Códigos de centros colaboradores: se dan de alta en el panel privado (comisiones.html) y se leen de Supabase.
+   Los de PROMOS de arriba siguen funcionando aunque Supabase no responda. */
+async function cargarCodigosCentros(){
+  try{
+    const h={"Content-Type":"application/json", "apikey":SUPABASE_KEY};
+    if(SUPABASE_KEY.startsWith("eyJ")) h.Authorization="Bearer "+SUPABASE_KEY;
+    const ctl=new AbortController(); const t=setTimeout(()=>ctl.abort(), 4000);
+    const r=await fetch(SUPABASE_URL+"/rest/v1/rpc/codigos_centros_nvr", {method:"POST", headers:h, body:"{}", signal:ctl.signal});
+    clearTimeout(t);
+    if(!r.ok) return;
+    for(const c of await r.json()){
+      const cod=String(c.codigo||"").toUpperCase().replace(/[^A-Z0-9]/g,""), pct=+c.pct;
+      if(!cod || !(pct>0 && pct<=50)) continue;
+      const [y,m,d]=String(c.hasta||"").split("-").map(Number);
+      PROMOS[cod]={pct, productos:["cuencos"], hasta: y ? new Date(y,m-1,d,23,59,59) : new Date(2099,11,31)};
+    }
+  }catch(e){}
+}
+cargarCodigosCentros().finally(()=>{
 if(codigoPromo && !comprobarCodigo(codigoPromo).ok){ codigoPromo=""; store.set("nvr_promo",""); }
 /* Código que llega por enlace o QR: nvilaltastudio.com/?codigo=MASCOTASPA */
 (()=>{ try{
@@ -1080,6 +1099,8 @@ if(codigoPromo && !comprobarCodigo(codigoPromo).ok){ codigoPromo=""; store.set("
   else if(r.error) setTimeout(()=>toast(r.error),600);
   u.searchParams.delete("codigo"); history.replaceState(null,"",u.pathname+u.search+u.hash);
 }catch(e){} })();
+if($("#totales")) pintarCesta();
+});
 (()=>{ const b=document.getElementById("promoBanner"); if(!b) return;
   if(new Date()<=PROMOS.PROMONAVIDAD.hasta){ b.hidden=false;
     b.addEventListener("click", ()=>{ if(codigoPromo && codigoPromo!=="PROMONAVIDAD"){ toast(`Ya tienes el código ${codigoPromo}: los descuentos no son acumulables`); return; } codigoPromo="PROMONAVIDAD"; store.set("nvr_promo",codigoPromo); toast("Código PROMONAVIDAD aplicado a tus cuencos"); if($("#totales")) pintarCesta(); });

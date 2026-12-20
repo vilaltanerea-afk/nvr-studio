@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Comisiones · NVR Studio</title>
+<link rel="icon" href="imagenes/favicon.png">
+<style>
+:root{--bg:#fff;--mist:#f6f3f4;--cream:#faf8f6;--blush:#f6e9ec;--ink:#1d1d1f;--ink-2:#6e6e73;--line:rgba(0,0,0,.09);--hilo:#6c0720;--ok:#1a7f37;--warn:#9a5b00;--danger:#b3261e;--ease:cubic-bezier(.2,.7,.2,1);
+ --sys:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","Helvetica Neue","Segoe UI",Roboto,Arial,sans-serif;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sys);font-size:16px;line-height:1.47;letter-spacing:-.01em;-webkit-font-smoothing:antialiased;overflow-x:clip}
+body.locked{overflow:hidden}
+img{max-width:100%;display:block}
+h1,h2,h3{margin:0;font-weight:700;letter-spacing:-.025em;text-wrap:balance}
+p{margin:0}
+button{font:inherit;color:inherit}
+.wrap{max-width:1040px;margin:0 auto;padding:0 22px}
+:focus-visible{outline:3px solid color-mix(in srgb,var(--hilo) 55%,transparent);outline-offset:3px}
+.up{font-size:12.5px;text-transform:uppercase;letter-spacing:.12em}
+.h{font-size:clamp(20px,2.2vw,28px);text-transform:uppercase;letter-spacing:.08em;line-height:1.2}
+.tag{font-size:12px;text-transform:uppercase;letter-spacing:.14em;color:var(--hilo);font-weight:500;margin-bottom:6px}
+.desc{font-size:15px;color:var(--ink-2);max-width:60ch;margin-top:10px;letter-spacing:.01em}
+.muted{color:var(--ink-2);font-size:14px}
+.pill{white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;cursor:pointer;background:var(--ink);color:#fff;font-size:14px;font-weight:500;letter-spacing:.06em;padding:14px 30px;border-radius:999px;min-height:48px;transition:transform .18s var(--ease),background .2s}
+.pill:hover{background:#000}.pill:active{transform:scale(.97)}.pill:disabled{opacity:.4;cursor:not-allowed}
+.pill.block{width:100%}
+.btn-sec{display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--ink);background:transparent;border-radius:999px;padding:10px 20px;min-height:44px;font-size:14px;letter-spacing:.06em;cursor:pointer}
+.btn-sec:hover{background:var(--ink);color:#fff}
+.link{background:none;border:0;padding:6px 0;cursor:pointer;font-size:14px;letter-spacing:.04em;color:var(--ink);text-decoration:underline;text-underline-offset:4px}
+.top{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:center;height:64px;position:relative}
+.logo{height:34px;width:auto}
+.bar .izq{position:absolute;left:clamp(16px,3vw,48px);color:var(--ink-2)}
+.bar .der{position:absolute;right:clamp(16px,3vw,48px)}
+.salir{background:none;border:0;cursor:pointer;color:var(--ink-2);padding:10px 0}
+.chooser ul{list-style:none;margin:0 auto;padding:6px 22px 0;display:flex;gap:26px;overflow-x:auto;scrollbar-width:none;max-width:1040px;justify-content:safe center}
+.chooser button{background:none;border:0;cursor:pointer;padding:8px 0 12px;border-bottom:1px solid transparent}
+.chooser button[aria-current=true]{border-bottom-color:var(--ink)}
+section.b{padding:56px 0}
+section.cr{background:var(--cream);min-height:70vh}
+.acceso{max-width:420px;margin:0 auto;background:#fff;border:1px solid var(--line);padding:32px 28px 26px;display:grid;gap:14px}
+label.f{display:grid;gap:6px;font-size:14px}
+input,select,textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);background:var(--mist);border:1px solid transparent;border-radius:2px;padding:12px 14px;outline:none;min-height:48px}
+input:focus,select:focus,textarea:focus{background:#fff;border-color:var(--ink);box-shadow:0 0 0 3px rgba(0,0,0,.08)}
+input[type=checkbox]{width:20px;height:20px;min-height:0;accent-color:var(--ink);padding:0}
+.err{color:var(--danger);font-size:14px;min-height:20px}
+.mesnav{display:flex;align-items:center;gap:14px;margin:24px 0}
+.mesnav button{width:44px;height:44px;border-radius:50%;border:1px solid #c7c7cc;background:#fff;cursor:pointer;font-size:20px;line-height:1}
+.mesnav button:disabled{opacity:.35;cursor:default}
+.mesnav span{font-weight:600;min-width:9em;text-align:center}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;background:var(--line);border:1px solid var(--line)}
+.kpi{background:#fff;padding:22px 20px}
+.kpi .l{font-size:12px;text-transform:uppercase;letter-spacing:.12em;color:var(--ink-2)}
+.kpi b{display:block;font-size:clamp(24px,3vw,32px);letter-spacing:-.03em;margin-top:8px;font-variant-numeric:tabular-nums}
+.kpi b.h{color:var(--hilo)}
+.centros{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;margin:26px 0 46px}
+.card{background:#fff;border:1px solid var(--line);padding:22px;display:grid;gap:12px;align-content:start}
+.card .top-c{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.card .num{font-size:13px;text-transform:uppercase;letter-spacing:.1em;font-weight:600}
+.card .fe{font-size:13px;color:var(--ink-2);margin-top:2px}
+.card .pie-c{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:14px}
+.card .tot{font-size:24px;font-weight:700;letter-spacing:-.02em}
+.big{font-size:38px;font-weight:700;color:var(--hilo);letter-spacing:-.03em;line-height:1;font-variant-numeric:tabular-nums}
+.acc{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+.badge{display:inline-block;font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;white-space:nowrap}
+.badge.ok{background:#e7f3ea;color:var(--ok)}.badge.wa{background:#fbf0de;color:var(--warn)}.badge.no{background:var(--mist);color:var(--ink-2)}
+.dots{display:flex;gap:4px;flex-wrap:wrap}
+.dots i{width:16px;height:20px;border-radius:2px;background:var(--c,#ddd);box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
+.cu{font-size:13px;color:var(--ink-2)}
+.tabla{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);font-size:14px}
+.tabla th{font-size:11.5px;text-transform:uppercase;letter-spacing:.1em;color:var(--ink-2);font-weight:500;text-align:left;padding:12px 10px;border-bottom:1px solid var(--line)}
+.tabla td{padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:middle}
+.tabla .n{text-align:right;font-variant-numeric:tabular-nums}
+.vacio{padding:36px;background:#fff;border:1px solid var(--line);text-align:center;color:var(--ink-2)}
+.head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:18px;margin-bottom:26px}
+.sheet-bg{position:fixed;inset:0;background:rgba(0,0,0,.36);z-index:80;display:none;align-items:flex-end;justify-content:center;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.sheet-bg.open{display:flex}
+.sheet{background:#fff;width:100%;max-width:760px;max-height:92dvh;overflow:auto;display:flex;flex-direction:column;animation:sube .32s var(--ease)}
+@keyframes sube{from{transform:translateY(40px);opacity:.5}to{transform:none;opacity:1}}
+@media(min-width:740px){.sheet-bg{align-items:center}.sheet{max-height:88vh}}
+.sheet-head{position:sticky;top:0;background:rgba(255,255,255,.94);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);display:flex;align-items:center;gap:12px;padding:14px 20px;z-index:3;border-bottom:1px solid var(--line)}
+.sheet-head h3{flex:1;font-size:13px;text-transform:uppercase;letter-spacing:.12em;font-weight:600;text-align:center}
+.x{width:36px;height:36px;border-radius:50%;border:0;background:var(--mist);cursor:pointer;font-size:18px;line-height:1;color:var(--ink-2);flex:none}
+.ph{width:36px;flex:none}
+.sheet-body{padding:22px 20px 26px;display:grid;gap:18px}
+.sheet-foot{position:sticky;bottom:0;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;padding:14px 20px;background:rgba(255,255,255,.94);border-top:1px solid var(--line);margin-top:auto}
+.dos{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.chk{display:flex;gap:10px;align-items:center;font-size:15px;min-height:44px}
+.inv .hd{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;padding-bottom:18px;border-bottom:1px solid var(--ink);margin-bottom:18px}
+.inv .hd img{height:40px;width:auto}
+.inv .tit{font-size:13px;text-transform:uppercase;letter-spacing:.16em;font-weight:600}
+.inv .nf{font-size:22px;font-weight:700;color:var(--hilo);margin:4px 0}
+.inv .two{display:grid;grid-template-columns:1fr 1fr;gap:20px;font-size:14px;margin-bottom:20px}
+.inv .two .l{font-size:11.5px;text-transform:uppercase;letter-spacing:.12em;color:var(--ink-2);margin-bottom:4px}
+.inv table{width:100%;border-collapse:collapse;font-size:14px}
+.inv th{font-size:11.5px;text-transform:uppercase;letter-spacing:.1em;color:var(--ink-2);font-weight:500;text-align:left;padding:8px 6px;border-bottom:1px solid var(--line)}
+.inv td{padding:10px 6px;border-bottom:1px solid var(--line)}
+.inv .n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.totales{display:grid;gap:6px;max-width:320px;margin:16px 0 0 auto}
+.t-l{display:flex;justify-content:space-between;gap:12px;font-size:15px;color:var(--ink-2)}
+.t-l.tot{color:var(--ink);font-size:19px;font-weight:700;border-top:1px solid var(--line);padding-top:12px;margin-top:6px}
+.inv .pie{font-size:12px;color:var(--ink-2);margin-top:22px;line-height:1.5}
+.toast{position:fixed;left:50%;top:76px;transform:translate(-50%,10px);background:rgba(29,29,31,.92);color:#fff;padding:11px 20px;border-radius:980px;font-size:15px;z-index:200;opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+footer{background:var(--mist);padding:26px 0;font-size:13px;color:var(--ink-2)}
+@media(max-width:820px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.bar .izq{display:none}}
+@media(max-width:600px){
+ .tabla thead{display:none}.tabla tr{display:grid;padding:10px 12px;border-bottom:1px solid var(--line)}.tabla td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start}.tabla td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;color:var(--ink-2);font-size:12px;text-transform:uppercase;letter-spacing:.08em}
+ .tabla .n{text-align:start}.dos,.inv .two{grid-template-columns:1fr}section.b{padding:40px 0}}
+@media print{
+ body>*:not(#sbg){display:none!important}
+ .sheet-bg{position:static;display:block;background:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+ .sheet{max-height:none;box-shadow:none;animation:none;max-width:none}
+ .sheet-head,.sheet-foot{display:none}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+ <div class="wrap bar"><span class="izq up">Solo para ti</span><img class="logo" src="imagenes/logo.png" alt="NVR Studio"><div class="der" id="der"></div></div>
+ <nav class="chooser" id="nav" aria-label="Secciones" hidden><ul>
+  <li><button class="up" data-tab="mes" aria-current="true">Comisiones</button></li>
+  <li><button class="up" data-tab="anio" aria-current="false">Resumen del año</button></li>
+  <li><button class="up" data-tab="centros" aria-current="false">Centros</button></li></ul></nav>
+</header>
+<main id="app"></main>
+<footer><div class="wrap">NVR Studio · Panel privado de comisiones de centros colaboradores</div></footer>
+<div class="sheet-bg" id="sbg"><div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sTit"></div></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+const SUPABASE_URL="https://lvugkubtqggbueievrcd.supabase.co";
+const SUPABASE_KEY="sb_publishable_xgOOygHz3Owo4TUvY_Mw1Q_TaoQRYJz";
+const SKEY="nvr_comisiones_sesion";
+const MESL=["Enero","Febrero","Marzo","Abril","Mayo","Junio","Julio","Agosto","Septiembre","Octubre","Noviembre","Diciembre"];
+const MES=["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"];
+const $=s=>document.querySelector(s),app=$("#app");
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const eur=v=>(+v||0).toLocaleString("es-ES",{style:"currency",currency:"EUR"});
+const fmtD=d=>{const x=new Date(d);return x.getDate()+" "+MES[x.getMonth()]+" "+x.getFullYear()};
+const mk=d=>{const x=new Date(d);return x.getFullYear()*100+x.getMonth()};
+const labK=k=>MESL[k%100]+" "+Math.floor(k/100);
+const addK=(k,n)=>{const x=new Date(Math.floor(k/100),k%100+n,1);return x.getFullYear()*100+x.getMonth()};
+const kIso=k=>`${Math.floor(k/100)}-${String(k%100+1).padStart(2,"0")}-01`;
+let ses=null,datos=null,tab="mes",verK=mk(Date.now()),verY=new Date().getFullYear();
+
+function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("show");clearTimeout(toast.k);toast.k=setTimeout(()=>t.classList.remove("show"),2400)}
+function leerSes(){try{return JSON.parse(localStorage.getItem(SKEY))}catch(e){return null}}
+function guardarSes(s){ses=s;try{s?localStorage.setItem(SKEY,JSON.stringify(s)):localStorage.removeItem(SKEY)}catch(e){}}
+
+/* ---------- Supabase ---------- */
+async function auth(tipo,cuerpo){
+ const r=await fetch(`${SUPABASE_URL}/auth/v1/token?grant_type=${tipo}`,{method:"POST",headers:{"Content-Type":"application/json",apikey:SUPABASE_KEY},body:JSON.stringify(cuerpo)});
+ const j=await r.json().catch(()=>({}));
+ if(!r.ok)throw new Error(j.error_description||j.msg||"No se ha podido entrar");
+ guardarSes({at:j.access_token,rt:j.refresh_token,exp:Date.now()+(j.expires_in||3600)*1000,email:j.user?.email||""});
+}
+async function rpc(fn,cuerpo,reintento){
+ if(!ses)throw new Error("sin sesión");
+ if(Date.now()>ses.exp-60000)await auth("refresh_token",{refresh_token:ses.rt});
+ const r=await fetch(`${SUPABASE_URL}/rest/v1/rpc/${fn}`,{method:"POST",headers:{"Content-Type":"application/json",apikey:SUPABASE_KEY,Authorization:"Bearer "+ses.at},body:JSON.stringify(cuerpo||{})});
+ if(r.status===401&&!reintento){await auth("refresh_token",{refresh_token:ses.rt});return rpc(fn,cuerpo,true)}
+ const t=await r.text();
+ if(!r.ok){let m="";try{m=JSON.parse(t).message}catch(e){}throw new Error(m||"Error "+r.status)}
+ return t?JSON.parse(t):null;
+}
+async function cargar(){
+ try{datos=await rpc("comisiones_datos_nvr")}
+ catch(e){
+  if(/permiso/.test(e.message)){guardarSes(null);return login("Este usuario no tiene acceso al panel.")}
+  if(/sesión|refresh|Invalid/i.test(e.message)){guardarSes(null);return login("Vuelve a entrar.")}
+  app.innerHTML=`<section class="b cr"><div class="wrap"><div class="vacio">No se han podido cargar los datos: ${esc(e.message)}<br><br><button class="pill" id="reint">Reintentar</button></div></div></section>`;
+  $("#reint").onclick=cargar;return}
+ render()}
+
+/* ---------- Cálculos ---------- */
+const centro=c=>datos.centros.find(x=>x.codigo===c);
+const nCu=v=>(v.cuencos||[]).length;
+function comision(v){const c=centro(v.codigo);if(!c)return 0;
+ return c.modo==="pct"?Math.round((c.solo_cuencos?+v.venta_cuencos:+v.venta_total)*+c.valor)/100:nCu(v)*+c.valor}
+const tarifa=c=>c.modo==="pct"?`${+c.valor} % ${c.solo_cuencos?"de los cuencos":"del pedido"}`:`${eur(c.valor)} por cuenco`;
+const kVenta=v=>v.pagado&&v.fecha_pago?mk(v.fecha_pago):mk(v.fecha);
+function liq(cod,k){const c=centro(cod);
+ const ped=datos.ventas.filter(v=>v.codigo===cod&&v.pagado&&v.fecha_pago&&mk(v.fecha_pago)===k).sort((a,b)=>new Date(a.fecha_pago)-new Date(b.fecha_pago));
+ return{c,k,ped,uds:ped.reduce((a,v)=>a+nCu(v),0),imp:Math.round(ped.reduce((a,v)=>a+comision(v),0)*100)/100,
+  ab:(datos.abonos.find(a=>a.codigo===cod&&mk(a.mes+"T12:00:00")===k)||{}).abonado||null}}
+function tamTxt(cu){const n={};for(const x of cu||[]){const t=String(x.tam||"").split("·")[0].trim().toLowerCase()||"cuenco";n[t]=(n[t]||0)+1}
+ return Object.entries(n).map(([t,q])=>q+" "+t+(q>1&&!/s$/.test(t)?(/[aeiouáéó]$/.test(t)?"s":"es"):"")).join(", ")||"sin cuencos"}
+const dots=cu=>`<div class="dots">${(cu||[]).map(x=>`<i style="--c:${/^#[0-9a-f]{3,8}$/i.test(x.hex||"")?x.hex:"#ddd"}" title="${esc((x.tam||"")+" · "+(x.color||""))}"></i>`).join("")}</div>`;
+const estado=l=>l.ab?`<span class="badge ok">Abonada ${fmtD(l.ab)}</span>`:l.imp?`<span class="badge wa">Por abonar</span>`:`<span class="badge no">Sin ventas</span>`;
+
+/* ---------- Vistas ---------- */
+function login(msg){
+ $("#nav").hidden=true;$("#der").innerHTML="";
+ app.innerHTML=`<section class="b cr"><div class="wrap"><form class="acceso" id="lf" novalidate><p class="tag">Solo para ti</p><h1 class="h">Comisiones</h1>
+  <p class="muted">Entra con el correo y la contraseña del usuario que creaste en Supabase.</p>
+  <label class="f">Correo<input id="le" type="email" autocomplete="username" required></label>
+  <label class="f">Contraseña<input id="lp" type="password" autocomplete="current-password" required></label>
+  <div class="err" id="lerr" role="alert">${esc(msg||"")}</div><button class="pill block" id="lb">Entrar</button></form></div></section>`;
+ $("#lf").onsubmit=async e=>{e.preventDefault();const b=$("#lb");b.disabled=true;$("#lerr").textContent="";
+  try{await auth("password",{email:$("#le").value.trim(),password:$("#lp").value});await cargar()}
+  catch(er){$("#lerr").textContent=/Invalid login/i.test(er.message)?"Correo o contraseña incorrectos.":er.message;b.disabled=false}}}
+
+function render(){
+ $("#nav").hidden=false;$("#der").innerHTML=`<button class="salir up" id="salir">Salir</button>`;
+ document.querySelectorAll("[data-tab]").forEach(b=>b.setAttribute("aria-current",b.dataset.tab===tab));
+ ({mes:vistaMes,anio:vistaAnio,centros:vistaCentros})[tab]()}
+
+function vistaMes(){
+ const hoy=mk(Date.now()),k=verK,activos=datos.centros.filter(c=>c.activo||datos.ventas.some(v=>v.codigo===c.codigo&&kVenta(v)===k));
+ const ls=activos.map(c=>liq(c.codigo,k));
+ const uds=ls.reduce((a,l)=>a+l.uds,0),imp=ls.reduce((a,l)=>a+l.imp,0),porAb=ls.filter(l=>!l.ab).reduce((a,l)=>a+l.imp,0);
+ const sinCobrar=datos.ventas.filter(v=>!v.pagado);
+ const lista=datos.ventas.filter(v=>kVenta(v)===k).sort((a,b)=>new Date(b.fecha)-new Date(a.fecha));
+ app.innerHTML=`<section class="b cr"><div class="wrap"><p class="tag">Solo para ti</p><h1 class="h">Comisiones de centros</h1>
+ <p class="desc">Cuencos vendidos con el código de cada centro. Un pedido cuenta cuando está cobrado, en el mes del pago. Lo que marcas como pagado en la app se sube aquí solo.</p>
+ <div class="mesnav"><button data-m="-1" aria-label="Mes anterior">‹</button><span class="up">${labK(k)}</span><button data-m="1" aria-label="Mes siguiente" ${k>=hoy?"disabled":""}>›</button></div>
+ <div class="kpis"><div class="kpi"><div class="l">Cuencos con código</div><b>${uds}</b></div><div class="kpi"><div class="l">Comisión del mes</div><b>${eur(imp)}</b></div>
+  <div class="kpi"><div class="l">Por abonar</div><b class="h">${eur(porAb)}</b></div><div class="kpi"><div class="l">Sin cobrar aún</div><b>${sinCobrar.length} ${sinCobrar.length===1?"pedido":"pedidos"}</b></div></div>
+ <div class="centros">${ls.map(l=>`<article class="card"><div class="top-c"><div><div class="num">${esc(l.c.nombre)}</div><div class="fe">${esc(l.c.codigo)} · ${esc(tarifa(l.c))}</div></div>${estado(l)}</div>
+  <div><span class="big">${l.uds}</span> <span class="muted">${l.uds===1?"cuenco":"cuencos"}</span></div>
+  <div class="pie-c"><span class="tot">${eur(l.imp)}</span><div class="acc">${l.imp||l.ab?`<button class="link" data-liq="${esc(l.c.codigo)}">Liquidación</button><button class="btn-sec" data-ab="${esc(l.c.codigo)}">${l.ab?"Deshacer":"Abonada"}</button>`:""}</div></div></article>`).join("")||`<div class="vacio">Aún no hay centros. Añádelos en «Centros».</div>`}</div>
+ <h2 class="up" style="font-weight:600;margin-bottom:14px">Pedidos con código · ${labK(k)}</h2>
+ ${lista.length?`<table class="tabla"><thead><tr><th>Pedido</th><th>Fecha</th><th>Centro</th><th>Cuencos</th><th>Pagado</th><th class="n">Comisión</th></tr></thead><tbody>
+ ${lista.map(v=>`<tr><td data-l="Pedido"><b>${esc(v.ref)}</b>${v.origen==="app"?` <span class="cu">(app)</span>`:""}</td><td data-l="Fecha">${fmtD(v.fecha)}</td><td data-l="Centro">${esc(centro(v.codigo)?.nombre||v.codigo)}</td>
+  <td data-l="Cuencos">${dots(v.cuencos)}<div class="cu">${esc(tamTxt(v.cuencos))}</div></td>
+  <td data-l="Pagado"><input type="checkbox" data-pag="${esc(v.id)}" ${v.pagado?"checked":""} aria-label="Pagado ${esc(v.ref)}">${v.pagado&&v.fecha_pago?` <span class="cu">${fmtD(v.fecha_pago)}</span>`:""}</td>
+  <td data-l="Comisión" class="n">${v.pagado?`<b>${eur(comision(v))}</b>`:`<span class="muted">al cobrar</span>`}</td></tr>`).join("")}</tbody></table>`
+ :`<div class="vacio">Este mes no hay pedidos con código de centro.</div>`}
+ <p class="muted" style="margin-top:14px">Los pedidos sin cobrar salen en el mes en que se hicieron. Al marcarlos como pagados pasan al mes del pago.</p></div></section>`;
+ app.onclick=async e=>{const b=e.target.closest("button");if(!b)return;
+  if(b.dataset.m){verK=addK(verK,+b.dataset.m);return vistaMes()}
+  if(b.dataset.liq)return hojaLiq(liq(b.dataset.liq,k));
+  if(b.dataset.ab){const l=liq(b.dataset.ab,k);b.disabled=true;
+   try{await rpc("abono_marcar_nvr",{p_codigo:l.c.codigo,p_mes:kIso(k),p_abonado:!l.ab});toast(l.ab?"Abono deshecho":`${l.c.nombre}: ${labK(k)} abonada`);await cargar()}
+   catch(er){toast(er.message);b.disabled=false}}};
+ app.onchange=async e=>{const id=e.target.dataset.pag;if(!id)return;e.target.disabled=true;
+  try{await rpc("venta_pagado_nvr",{p_id:id,p_pagado:e.target.checked});toast(e.target.checked?"Marcado como pagado":"Marcado como sin pagar");await cargar()}
+  catch(er){toast(er.message);e.target.checked=!e.target.checked;e.target.disabled=false}}}
+
+function hojaLiq(l){
+ const txt=`Liquidación de comisiones NVR Studio\n${l.c.nombre} (código ${l.c.codigo}) · ${labK(l.k)}\n`+l.ped.map(v=>`${v.ref} · ${fmtD(v.fecha_pago)} · ${tamTxt(v.cuencos)} · ${eur(comision(v))}`).join("\n")+`\nTotal: ${l.uds} cuencos · ${eur(l.imp)}`;
+ openSheet(`<div class="sheet-head"><span class="ph"></span><h3 id="sTit">Liquidación ${esc(l.c.nombre)}</h3><button class="x" data-close aria-label="Cerrar">×</button></div>
+ <div class="sheet-body"><div class="inv"><div class="hd"><img src="imagenes/logo.png" alt="NVR Studio">
+  <div style="text-align:right"><div class="tit">Liquidación de comisiones</div><div class="nf">${labK(l.k)}</div><div>${estado(l)}</div></div></div>
+ <div class="two"><div><div class="l">Centro colaborador</div>${esc(l.c.nombre)}<br>Código ${esc(l.c.codigo)}</div><div><div class="l">Acuerdo</div>${esc(tarifa(l.c))}<br>Solo pedidos ya cobrados</div></div>
+ <table><thead><tr><th>Pedido</th><th>Fecha de pago</th><th>Cuencos</th><th class="n">Comisión</th></tr></thead><tbody>
+ ${l.ped.map(v=>`<tr><td>${esc(v.ref)}</td><td>${fmtD(v.fecha_pago)}</td><td>${esc(tamTxt(v.cuencos))}</td><td class="n">${eur(comision(v))}</td></tr>`).join("")}</tbody></table>
+ <div class="totales"><div class="t-l"><span>Cuencos</span><span>${l.uds}</span></div><div class="t-l tot"><span>Total a abonar</span><span>${eur(l.imp)}</span></div></div>
+ <p class="pie">Documento informativo: no es una factura. No incluye datos de clientes.</p></div></div>
+ <div class="sheet-foot"><button class="btn-sec" id="impr">Imprimir o guardar PDF</button><button class="pill" id="copia">Copiar resumen</button></div>`);
+ $("#sheet").onclick=async e=>{const b=e.target.closest("button");if(!b)return;if("close" in b.dataset)return closeSheet();
+  if(b.id==="impr")window.print();
+  if(b.id==="copia"){try{await navigator.clipboard.writeText(txt);toast("Resumen copiado")}catch(er){toast("No se ha podido copiar")}}}}
+
+function vistaAnio(){
+ const y=verY,ks=Array.from({length:12},(_,m)=>y*100+m).filter(k=>k<=mk(Date.now()));
+ const filas=datos.centros.map(c=>{const ls=ks.map(k=>liq(c.codigo,k));return{c,ls,uds:ls.reduce((a,l)=>a+l.uds,0),imp:ls.reduce((a,l)=>a+l.imp,0),pend:ls.filter(l=>!l.ab).reduce((a,l)=>a+l.imp,0)}}).filter(f=>f.c.activo||f.uds);
+ const max=Math.max(1,...ks.map(k=>filas.reduce((a,f)=>a+f.ls[ks.indexOf(k)].imp,0)));
+ app.innerHTML=`<section class="b cr"><div class="wrap"><p class="tag">Resumen</p><h1 class="h">Año ${y}</h1>
+ <div class="mesnav"><button data-y="-1" aria-label="Año anterior">‹</button><span class="up">${y}</span><button data-y="1" aria-label="Año siguiente" ${y>=new Date().getFullYear()?"disabled":""}>›</button></div>
+ <table class="tabla"><thead><tr><th>Centro</th><th class="n">Cuencos</th><th class="n">Comisión</th><th class="n">Pendiente de abonar</th></tr></thead><tbody>
+ ${filas.map(f=>`<tr><td data-l="Centro"><b>${esc(f.c.nombre)}</b><div class="cu">${esc(f.c.codigo)}</div></td><td data-l="Cuencos" class="n">${f.uds}</td><td data-l="Comisión" class="n">${eur(f.imp)}</td><td data-l="Pendiente" class="n">${f.pend?`<b style="color:var(--hilo)">${eur(f.pend)}</b>`:"—"}</td></tr>`).join("")}
+ <tr><td data-l="Total"><b>Total</b></td><td data-l="Cuencos" class="n"><b>${filas.reduce((a,f)=>a+f.uds,0)}</b></td><td data-l="Comisión" class="n"><b>${eur(filas.reduce((a,f)=>a+f.imp,0))}</b></td><td data-l="Pendiente" class="n"><b>${eur(filas.reduce((a,f)=>a+f.pend,0))}</b></td></tr></tbody></table>
+ <h2 class="up" style="font-weight:600;margin:40px 0 14px">Comisión por mes</h2>
+ <div style="display:grid;gap:4px">${ks.map((k,i)=>{const t=filas.reduce((a,f)=>a+f.ls[i].imp,0);return`<button class="link" data-k="${k}" style="display:grid;grid-template-columns:70px minmax(0,1fr) 90px;gap:12px;align-items:center;text-decoration:none;text-align:left"><span class="up">${MES[k%100]}</span><span style="height:22px;background:#fff;border:1px solid var(--line)"><span style="display:block;height:100%;width:${t/max*100}%;background:var(--hilo)"></span></span><span style="text-align:right;font-variant-numeric:tabular-nums">${eur(t)}</span></button>`}).join("")}</div>
+ <p class="muted" style="margin-top:12px">Toca un mes para ver sus liquidaciones.</p></div></section>`;
+ app.onchange=null;
+ app.onclick=e=>{const b=e.target.closest("button");if(!b)return;
+  if(b.dataset.y){verY+=+b.dataset.y;return vistaAnio()}
+  if(b.dataset.k){verK=+b.dataset.k;tab="mes";render()}}}
+
+function vistaCentros(){
+ app.innerHTML=`<section class="b cr"><div class="wrap"><div class="head"><div><p class="tag">Centros colaboradores</p><h1 class="h">Centros</h1>
+ <p class="desc">Al añadir un centro, su código empieza a funcionar en la web al momento. El QR de los carteles abre la web con el código puesto.</p></div><button class="pill" data-nuevo="1">Añadir centro</button></div>
+ <table class="tabla"><thead><tr><th>Centro</th><th>Comisión</th><th>Descuento cliente</th><th>Hasta</th><th>Estado</th><th></th></tr></thead><tbody>
+ ${datos.centros.map(c=>`<tr><td data-l="Centro"><b>${esc(c.nombre)}</b><div class="cu">${esc(c.codigo)}</div></td><td data-l="Comisión">${esc(tarifa(c))}</td><td data-l="Descuento">${+c.descuento} % en cuencos</td><td data-l="Hasta">${fmtD(c.hasta+"T12:00:00")}</td>
+  <td data-l="Estado">${c.activo?`<span class="badge ok">Activo</span>`:`<span class="badge no">Pausado</span>`}</td><td data-l=""><button class="link" data-ed="${esc(c.codigo)}">Editar</button></td></tr>`).join("")}</tbody></table></div></section>`;
+ app.onchange=null;
+ app.onclick=e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.nuevo)hojaCentro(null);if(b.dataset.ed)hojaCentro(centro(b.dataset.ed))}}
+
+function hojaCentro(c){
+ const n=!c;c=c||{codigo:"",nombre:"",modo:"cuenco",valor:3,solo_cuencos:true,descuento:10,hasta:"2027-12-31",activo:true,notas:""};
+ openSheet(`<div class="sheet-head"><span class="ph"></span><h3 id="sTit">${n?"Nuevo centro":esc(c.nombre)}</h3><button class="x" data-close aria-label="Cerrar">×</button></div>
+ <form class="sheet-body" id="cf" novalidate>
+  <div class="dos"><label class="f">Nombre del centro<input id="cn" value="${esc(c.nombre)}" required></label>
+  <label class="f">Código (letras y números)<input id="cc" value="${esc(c.codigo)}" ${n?"":"readonly"} autocapitalize="characters" maxlength="20" required></label></div>
+  <div class="dos"><label class="f">Cómo cobra<select id="cm"><option value="cuenco" ${c.modo==="cuenco"?"selected":""}>€ por cuenco vendido</option><option value="pct" ${c.modo==="pct"?"selected":""}>% de la venta</option></select></label>
+  <label class="f"><span id="cvl">${c.modo==="pct"?"Porcentaje":"Euros por cuenco"}</span><input id="cv" type="number" inputmode="decimal" step="0.01" min="0" value="${+c.valor}"></label></div>
+  <label class="chk" id="csw" ${c.modo==="pct"?"":"hidden"}><input type="checkbox" id="cs" ${c.solo_cuencos?"checked":""}> Solo sobre los cuencos (si no, sobre todo el pedido sin envío)</label>
+  <div class="dos"><label class="f">Descuento para sus clientes (%)<input id="cd" type="number" inputmode="decimal" step="1" min="1" max="50" value="${+c.descuento}"></label>
+  <label class="f">El código funciona hasta<input id="ch" type="date" value="${esc(c.hasta)}"></label></div>
+  <label class="chk"><input type="checkbox" id="ca" ${c.activo?"checked":""}> Activo (si lo pausas, el código deja de funcionar en la web)</label>
+  <label class="f">Notas (contacto, acuerdo…)<textarea id="co" rows="3">${esc(c.notas)}</textarea></label>
+  <p class="muted" id="cq"></p>
+  <div class="err" id="cerr" role="alert"></div>
+ </form>
+ <div class="sheet-foot"><span class="muted">${n?"Los carteles con QR te los preparo yo.":""}</span><button class="pill" id="cgu">Guardar</button></div>`);
+ const qr=()=>{const cod=$("#cc").value.toUpperCase().replace(/[^A-Z0-9]/g,"");$("#cq").textContent=cod?`Enlace del QR: https://nvilaltastudio.com/?codigo=${cod}`:""};qr();
+ $("#cc").oninput=qr;
+ $("#cm").onchange=()=>{const p=$("#cm").value==="pct";$("#cvl").textContent=p?"Porcentaje":"Euros por cuenco";$("#csw").hidden=!p};
+ $("#sheet").onclick=async e=>{const b=e.target.closest("button");if(!b)return;if("close" in b.dataset)return closeSheet();
+  if(b.id!=="cgu")return;
+  const cod=$("#cc").value.toUpperCase().replace(/[^A-Z0-9]/g,"");
+  if(!$("#cn").value.trim())return $("#cerr").textContent="Pon el nombre del centro.";
+  if(cod.length<3)return $("#cerr").textContent="El código necesita al menos 3 letras o números.";
+  if(n&&datos.centros.some(x=>x.codigo===cod))return $("#cerr").textContent="Ese código ya existe.";
+  b.disabled=true;
+  try{await rpc("centro_guardar_nvr",{c:{codigo:cod,nombre:$("#cn").value.trim(),modo:$("#cm").value,valor:$("#cv").value,solo_cuencos:$("#cs").checked,descuento:$("#cd").value,hasta:$("#ch").value,activo:$("#ca").checked,notas:$("#co").value}});
+   closeSheet();toast(n?`Centro ${cod} añadido`:"Cambios guardados");await cargar()}
+  catch(er){$("#cerr").textContent=er.message;b.disabled=false}}}
+
+/* ---------- Hojas y navegación ---------- */
+function openSheet(html){const s=$("#sheet");s.innerHTML=html;$("#sbg").classList.add("open");document.body.classList.add("locked");s.scrollTop=0;s.querySelector(".x")?.focus()}
+function closeSheet(){$("#sbg").classList.remove("open");document.body.classList.remove("locked")}
+$("#sbg").addEventListener("click",e=>{if(e.target.id==="sbg")closeSheet()});
+addEventListener("keydown",e=>{if(e.key==="Escape")closeSheet()});
+document.addEventListener("click",e=>{const b=e.target.closest("[data-tab],#salir");if(!b)return;
+ if(b.id==="salir"){guardarSes(null);datos=null;return login()}
+ tab=b.dataset.tab;render()});
+
+ses=leerSes();
+if(ses&&ses.rt)cargar();else login();
+}
+</script>
+</body>
+</html>
