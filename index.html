@@ -1100,11 +1100,26 @@ async function cargarCodigosCentros(){
     }
   }catch(e){}
 }
+/* Cuenta las entradas por QR o enlace de cada tienda (panel comisiones.html › Escaneos QR).
+   No se guarda nada de la persona: solo el código y si es la primera vez en este móvil.
+   Si vuelve a entrar con el mismo código en menos de 30 minutos, no cuenta otra vez. */
+function apuntarEscaneo(q){ try{
+  const cod=String(q).toUpperCase().replace(/[^A-Z0-9]/g,""); if(!cod) return;
+  const k="nvr_qr_"+cod, ahora=Date.now(); let prev=null;
+  try{ prev=localStorage.getItem(k); }catch(e){}
+  if(prev && ahora-(+prev||0) < 30*60*1000) return;
+  try{ localStorage.setItem(k, String(ahora)); }catch(e){}
+  const h={"Content-Type":"application/json", "apikey":SUPABASE_KEY};
+  if(SUPABASE_KEY.startsWith("eyJ")) h.Authorization="Bearer "+SUPABASE_KEY;
+  fetch(SUPABASE_URL+"/rest/v1/rpc/qr_escaneo_nvr", {method:"POST", headers:h, keepalive:true,
+    body:JSON.stringify({p_codigo:cod, p_nuevo:!prev})}).catch(()=>{});
+}catch(e){} }
 cargarCodigosCentros().finally(()=>{
 if(codigoPromo && !comprobarCodigo(codigoPromo).ok){ codigoPromo=""; store.set("nvr_promo",""); }
 /* Código que llega por enlace o QR: nvilaltastudio.com/?codigo=MASCOTASPA */
 (()=>{ try{
   const u=new URL(location.href), q=u.searchParams.get("codigo"); if(!q) return;
+  apuntarEscaneo(q);
   const r=comprobarCodigo(q);
   if(r.ok){ codigoPromo=r.codigo; store.set("nvr_promo",codigoPromo);
     setTimeout(()=>toast(`🐾 Código ${r.codigo} aplicado: ${r.promo.pct}% de descuento en ${r.promo.productos==="todos"?"tu pedido":"tus cuencos"}`),600); }

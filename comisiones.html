@@ -125,6 +125,7 @@ footer{background:var(--mist);padding:26px 0;font-size:13px;color:var(--ink-2)}
  <nav class="chooser" id="nav" aria-label="Secciones" hidden><ul>
   <li><button class="up" data-tab="mes" aria-current="true">Comisiones</button></li>
   <li><button class="up" data-tab="anio" aria-current="false">Resumen del año</button></li>
+  <li><button class="up" data-tab="escaneos" aria-current="false">Escaneos QR</button></li>
   <li><button class="up" data-tab="centros" aria-current="false">Centros</button></li></ul></nav>
 </header>
 <main id="app"></main>
@@ -170,7 +171,8 @@ async function rpc(fn,cuerpo,reintento){
  return t?JSON.parse(t):null;
 }
 async function cargar(){
- try{datos=await rpc("comisiones_datos_nvr")}
+ try{datos=await rpc("comisiones_datos_nvr");
+  try{datos.escaneos=await rpc("escaneos_datos_nvr")}catch(e){datos.escaneos=null}}
  catch(e){
   if(/permiso/.test(e.message)){guardarSes(null);return login("Este usuario no tiene acceso al panel.")}
   if(/sesión|refresh|Invalid/i.test(e.message)){guardarSes(null);return login("Vuelve a entrar.")}
@@ -208,7 +210,7 @@ function login(msg){
 function render(){
  $("#nav").hidden=false;$("#der").innerHTML=`<button class="salir up" id="salir">Salir</button>`;
  document.querySelectorAll("[data-tab]").forEach(b=>b.setAttribute("aria-current",b.dataset.tab===tab));
- ({mes:vistaMes,anio:vistaAnio,centros:vistaCentros})[tab]()}
+ ({mes:vistaMes,anio:vistaAnio,escaneos:vistaEscaneos,centros:vistaCentros})[tab]()}
 
 function vistaMes(){
  const hoy=mk(Date.now()),k=verK,activos=datos.centros.filter(c=>c.activo||datos.ventas.some(v=>v.codigo===c.codigo&&kVenta(v)===k));
@@ -273,6 +275,35 @@ function vistaAnio(){
  app.onclick=e=>{const b=e.target.closest("button");if(!b)return;
   if(b.dataset.y){verY+=+b.dataset.y;return vistaAnio()}
   if(b.dataset.k){verK=+b.dataset.k;tab="mes";render()}}}
+
+/* ---------- Escaneos de los QR de cada centro ---------- */
+function esc1(cod,k){const f=(datos.escaneos||[]).find(x=>x.codigo===cod&&mk(x.mes+"T12:00:00")===k);return{n:f?+f.escaneos:0,p:f?+f.personas:0}}
+const pedMes=(cod,k)=>datos.ventas.filter(v=>v.codigo===cod&&mk(v.fecha)===k).length;
+function vistaEscaneos(){
+ const hoy=mk(Date.now()),k=verK;
+ if(!datos.escaneos){app.innerHTML=`<section class="b cr"><div class="wrap"><h1 class="h">Escaneos QR</h1><div class="vacio">Falta ejecutar en Supabase el archivo <b>supabase-escaneos-qr-nvr.sql</b>. Cuando lo hagas, recarga esta página.</div></div></section>`;app.onclick=app.onchange=null;return}
+ const cods=[...new Set([...datos.centros.filter(c=>c.activo).map(c=>c.codigo),...datos.escaneos.map(x=>x.codigo)])];
+ const filas=cods.map(cod=>{const e=esc1(cod,k),ped=pedMes(cod,k);return{cod,nom:centro(cod)?.nombre||cod,...e,ped}}).sort((a,b)=>b.n-a.n||a.nom.localeCompare(b.nom));
+ const tn=filas.reduce((a,f)=>a+f.n,0),tp=filas.reduce((a,f)=>a+f.p,0),tped=filas.reduce((a,f)=>a+f.ped,0);
+ const conv=(ped,p)=>p?Math.round(ped/p*100)+" %":"—";
+ const ks=Array.from({length:6},(_,i)=>addK(k,i-5));
+ const maxN=Math.max(1,...filas.map(f=>f.n));
+ app.innerHTML=`<section class="b cr"><div class="wrap"><h1 class="h">Escaneos QR</h1>
+ <p class="desc">Cuántas veces se ha abierto la web con el QR o el enlace de cada centro. «Personas» cuenta cada móvil una sola vez: si alguien vuelve otro día, suma un escaneo pero no una persona.</p>
+ <div class="mesnav"><button data-m="-1" aria-label="Mes anterior">‹</button><span class="up">${labK(k)}</span><button data-m="1" aria-label="Mes siguiente" ${k>=hoy?"disabled":""}>›</button></div>
+ <div class="kpis"><div class="kpi"><div class="l">Escaneos</div><b>${tn}</b></div><div class="kpi"><div class="l">Personas</div><b>${tp}</b></div>
+  <div class="kpi"><div class="l">Pedidos con código</div><b>${tped}</b></div><div class="kpi"><div class="l">Personas que piden</div><b class="h">${conv(tped,tp)}</b></div></div>
+ ${filas.length?`<table class="tabla"><thead><tr><th>Centro</th><th>Escaneos</th><th class="n">Personas</th><th class="n">Pedidos</th><th class="n">Piden</th></tr></thead><tbody>
+ ${filas.map(f=>`<tr><td data-l="Centro"><b>${esc(f.nom)}</b><div class="cu">${esc(f.cod)}</div></td>
+  <td data-l="Escaneos"><div style="display:flex;align-items:center;gap:10px"><b style="min-width:2.5ch;font-variant-numeric:tabular-nums">${f.n}</b><span style="flex:1;max-width:220px;height:10px;background:#fff;border:1px solid var(--line)"><span style="display:block;height:100%;width:${f.n/maxN*100}%;background:var(--hilo)"></span></span></div></td>
+  <td data-l="Personas" class="n">${f.p}</td><td data-l="Pedidos" class="n">${f.ped}</td><td data-l="Piden" class="n">${conv(f.ped,f.p)}</td></tr>`).join("")}</tbody></table>`
+ :`<div class="vacio">Aún no hay centros activos.</div>`}
+ <h2 class="up" style="font-weight:600;margin:40px 0 14px">Escaneos de los últimos 6 meses</h2>
+ <table class="tabla"><thead><tr><th>Centro</th>${ks.map(x=>`<th class="n">${MES[x%100]}</th>`).join("")}<th class="n">Total</th></tr></thead><tbody>
+ ${filas.map(f=>{const v=ks.map(x=>esc1(f.cod,x).n);return`<tr><td data-l="Centro"><b>${esc(f.nom)}</b></td>${v.map((n,i)=>`<td data-l="${MESL[ks[i]%100]}" class="n">${n||"—"}</td>`).join("")}<td data-l="Total" class="n"><b>${v.reduce((a,b)=>a+b,0)}</b></td></tr>`}).join("")}</tbody></table>
+ <p class="muted" style="margin-top:14px">Se cuentan desde el día en que subiste este cambio; los escaneos de antes no se guardaron. Si alguien vuelve a escanear en menos de 30 minutos, no cuenta otra vez. «Pedidos» son los pedidos con el código de ese centro hechos ese mes, cobrados o no.</p></div></section>`;
+ app.onchange=null;
+ app.onclick=e=>{const b=e.target.closest("button");if(!b)return;if(b.dataset.m){verK=addK(verK,+b.dataset.m);vistaEscaneos()}}}
 
 function vistaCentros(){
  app.innerHTML=`<section class="b cr"><div class="wrap"><div class="head"><div><p class="tag">Centros colaboradores</p><h1 class="h">Centros</h1>
